@@ -1,0 +1,454 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Arrow Functions</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <main>
+    <h1>Parte 1 - Arrow Functions</h1>
+
+    <h3>1. Explique com suas palavras as diferenças entre arrow Functions e funções tradicionais?</h3>
+    <p>Resposta:</p>
+    <p> Resposta: É uma forma mais curta e simplificada de escrever funções.</p>
+    
+
+    <h3>2. Reescreva as funçoes abaixo usando arrow functions (matenha o comportamento):</h3>
+    
+    <p><strong>- Uma função que soma dois números.</strong> </p>
+    <p>Resposta:</p>
+    <code>
+        const soma = (a, b) => a + b;
+    </code>
+    
+    <p><strong>- Uma função que verifica se numero é par.</strong></p>
+    <p>Resposta:</p>
+    <code>
+        const isPar = (num) => num % 2 === 0;
+    </code>
+
+    <p><strong>- Uma função que retorna o dobro de cada elemento de uma array recebido como parametro</strong></p>
+    <p>Resposta:</p>
+    <code>
+        const dobroArray = (arr) => arr.map(num => num * 2);
+    </code>
+    
+    <h3>3. Crie um pequeno script simulando um menu de opções. Cada opção deve ser representada por uma arrow funtion separada.</h3>
+    <p> Resposta:</p>
+    <pre><code>
+        const menu = () => {
+            console.log("Menu de Opções:");
+            console.log("1. Iniciar Jogo");
+            console.log("2. Carregar Jogo");
+            console.log("3. Sair");
+        };
+
+        const iniciarJogo = () => {
+            console.log("Jogo Iniciado!");
+        };
+
+        const carregarJogo = () => {
+            console.log("Carregando Jogo...");
+        };
+
+        const sair = () => {
+            console.log("Saindo do Jogo...");
+        };
+
+        // Exemplo de uso
+        menu();
+        iniciarJogo();
+        carregarJogo();
+        sair();
+    </code></pre>
+
+    <h1> Parte 2 - Funções Assíncronas e Promises</h1>
+    <h5>### Conceitos</h5>
+
+    <h3>1. Explique com detalhes o que é uma *Promisse* e em quais situações ela é utilizada.</h3>
+    <p> É algo que não acontece imediatamente por isso é assíncrona. Sempre espera um tempo pra acessar APIs etc. " É como dizer, isso vai levar um tempo, mas quando acabar aviso se deu certo</p>
+   
+    <h3>2. Reescreva uma função que usa `.then()` e `.cath()` para a sintaxe `async/await`</h3>
+    <p>Resposta: </p>
+    <pre><code>
+        // Usando .then() e .catch()
+        function fetchData() {
+            fetch('https://api.example.com/data')
+                .then(response => response.json())
+                .then(data => {
+                    console.log(data);
+                })
+                .catch(error => {
+                    console.error('Erro:', error);
+                });
+        }
+
+        // Reescrevendo com async/await
+        async function fetchDataAsync() {
+            try {
+                const response = await fetch('https://api.example.com/data');
+                const data = await response.json();
+                console.log(data);
+            } catch (error) {
+                console.error('Erro:', error);
+            }
+        }
+    </code></pre>
+
+    <h3>3. Descreva um cenario real de industria em que o uso de funções assíncronas seja essencial.</h3>
+    <p>Resposta:</p>
+    
+    <p>
+        Cenário real: Sistema de monitoramento e automação em uma fábrica <br>
+        'Imagine uma fábrica moderna que tem: <br>
+         - Sensores de temperatura, pressão e vibração em cada máquina. <br>
+         - Robôs industriais. <br>
+         - Um sistema central que coleta dados 24h. <br>
+         - Uma API que exibe em tempo real o status da produção. <br>
+         - Esse sistema precisa lidar com milhares de operações ao mesmo tempo, e é aqui que funções assíncronas são cruciais.'
+    </p>
+
+    <h5>### Praticas com async/Await</h5>
+
+    <h3>1. Crie umja função assíncrona que simule uma chamada de uma API usando `setTimeout`.</h3>
+    <p>Resposta:</p>
+    <pre><code>
+        const chamarAPI = async () => {
+            console.log("Iniciando chamada à API...");
+            await new Promise((resolve) => setTimeout(resolve, 2000)); // Simula atraso de 2 segundos
+            console.log("Dados recebidos da API!");
+        };
+
+        chamarAPI(); 
+    </code></pre>
+    <h3>2. Utilize `try/catch` para pçossiveis erros.</h3>
+    <p>Resposta:</p>
+    <pre><code>
+        const chamarAPIComErro = async () => {
+            try {
+                console.log("Iniciando chamada à API...");
+                await new Promise((resolve, reject) => setTimeout(() => reject("Erro na chamada à API!"), 2000)); // Simula erro após 2 segundos
+                console.log("Dados recebidos da API!");
+            } catch (error) {
+                console.error("Capturado no catch:", error);
+            }
+        };
+
+        chamarAPIComErro();
+    </code></pre>
+
+    <h3>Desenvolva uma chamada ecadeada onde uma função depende do resultado retornado por outra.</h3>
+    <p>Resposta:</p>
+    <pre><code>
+        const primeiraChamada = async () => {
+            return new Promise((resolve) => {
+                setTimeout(() => {
+                    resolve("Resultado da primeira chamada");
+                }, 2000);
+            });
+        };
+
+        const segundaChamada = async (dado) => {
+            return new Promise((resolve) => {
+                setTimeout(() => {
+                    resolve(`Segunda chamada recebeu: ${dado}`);
+                }, 2000);
+            });
+        };
+
+        const chamadaEncadeada = async () => {
+            try {
+                const resultado1 = await primeiraChamada();
+                console.log(resultado1);
+
+                const resultado2 = await segundaChamada(resultado1);
+                console.log(resultado2);
+            } catch (error) {
+                console.error("Erro na chamada encadeada:", error);
+            }
+        };
+
+        chamadaEncadeada();
+    </code></pre>
+
+    <h1>Parte 3 - Aplicações em Frameworks</h1>
+
+    <h5>###React</h5>
+    <h3>1. Explique como as arrow functions são aplamente utilizadas em eventos de componentes React.</h3>
+    <p>Resposta:</p>
+    <p> As arrow functions são amplamente utilizadas em eventos de componentes React devido à sua sintaxe concisa e ao comportamento léxico do `this`. Elas permitem definir manipuladores de eventos diretamente dentro do JSX, facilitando a passagem de parâmetros e mantendo o contexto correto do componente. Isso resulta em um código mais limpo e legível, além de evitar a necessidade de vincular métodos no construtor.</p>
+    
+    <h3>2. Mostre (em código) um componete React simples que ultiliza: </h3>
+    <p>- Arrow Functions em um evento de clique.</p>
+    <p>Resposta:</p>
+    <pre><code>
+        import React, { useState } from 'react';
+
+        const Contador = () => {
+            const [contador, setContador] = useState(0);
+
+            const incrementar = () => {
+                setContador(contador + 1);
+            };
+            return (
+                &lt;div&gt;
+                    &lt;h1&gt;Contador: {contador}&lt;/h1&gt;
+                    &lt;button onClick={incrementar}&gt;Incrementar&lt;/button&gt;
+                &lt;/div&gt;
+                
+            );
+        };
+
+        export default Contador;
+    </code></pre>
+    
+    <p>Uma função assíncrona que busca dados fictiocios</p>
+    <p>Resposta:</p>
+    <pre><code>
+        import React, { useEffect, useState } from 'react';
+
+        const BuscarDados = () => {
+            const [dados, setDados] = useState(null);
+
+            const fetchDados = async () => {
+                try {
+                    const resposta = await fetch('https://jsonplaceholder.typicode.com/posts/1');
+                    const dadosJson = await resposta.json();
+                    setDados(dadosJson);
+                } catch (erro) {
+                    console.error('Erro ao buscar dados:', erro);
+                }
+            };
+
+            useEffect(() => {
+                fetchDados();
+            }, []);
+
+            return (
+                &lt;div&gt;
+                    {dados ? (
+                        &lt;div&gt;
+                            &lt;h2&gt;{dados.title}&lt;/h2&gt;
+                            &lt;p&gt;{dados.body}&lt;/p&gt;
+                        &lt;/div&gt;
+                    ) : (
+                        &lt;p&gt;Carregando dados...&lt;/p&gt;
+                    )}
+                &lt;/div&gt;
+            );
+        };
+
+        export default BuscarDados;
+    </code></pre>
+
+    <H5> ### Vue.js</H5>
+    <h3>1. Demostre um component Vue com:</h3>
+    <p>- Uso de arrow Fuction dentro do método `computed` ou `methods`</p>
+    <p>Resposta:</p>
+    <pre><code>
+        &lt;template&gt;
+          &lt;div&gt;
+            &lt;h1&gt;Mensagem: {{ mensagemInvertida }}&lt;/h1&gt;
+            &lt;button @click="inverterMensagem"&gt;Inverter Mensagem&lt;/button&gt;
+          &lt;/div&gt;
+        &lt;/template&gt;
+
+        &lt;script&gt;
+        export default {
+          data() {
+            return {
+              mensagem: 'Olá, Vue.js!'
+            };
+          },
+          computed: {
+            mensagemInvertida: () =&gt; {
+              return this.mensagem.split('').reverse().join('');
+            }
+          },
+          methods: {
+            inverterMensagem: () =&gt; {
+              this.mensagem = this.mensagem.split('').reverse().join('');
+            }
+          }
+        };
+        &lt;/script&gt;
+    </code></pre>
+
+    <p>Uma função assícrona que busca dados fictiocios.</p>
+    <p>Resposta:</p>
+    <pre><code>
+        &lt;template&gt;
+          &lt;div&gt;
+            &lt;h2&gt;Dados do Usuário&lt;/h2&gt;
+            &lt;div v-if="usuario"&gt;
+              &lt;p&gt;Nome: {{ usuario.name }}&lt;/p&gt;
+              &lt;p&gt;Email: {{ usuario.email }}&lt;/p&gt;
+            &lt;/div&gt;
+            &lt;div v-else&gt;
+              Carregando dados...
+            &lt;/div&gt;
+          &lt;/div&gt;
+        &lt;/template&gt;
+
+        &lt;script&gt;
+        export default {
+          data() {
+            return {
+              usuario: null
+            };
+          },
+          async created() {
+            try {
+              const resposta = await fetch('https://jsonplaceholder.typicode.com/users/1');
+              this.usuario = await resposta.json();
+            } catch (erro) {
+              console.error('Erro ao buscar dados:', erro);
+            }
+          }
+        };
+        &lt;/script&gt;
+    </code></pre>
+
+    <h5>###Angula</h5>
+
+    <h3>1. Expolique o papel das funções assícronas em serviços AngulaR</h3>
+    <p>Resposta:</p>
+    <p> As funções assíncronas em serviços Angular desempenham um papel crucial na
+        manipulação de operações que podem levar tempo para serem concluídas, como chamadas HTTP para APIs externas. Elas
+        permitem que o aplicativo continue responsivo enquanto aguarda a conclusão dessas operações, evitando bloqueios na
+        interface do usuário. Além disso, o uso de async/await facilita a escrita e
+        leitura do código assíncrono, tornando-o mais parecido com o código síncrono tradicional.
+    </p>
+    <h3>2. Simule um serviço que:</h3>
+    <p>Usa uma função assicrona para buscar dados.</p>
+    <p>Resposta:</p>
+    <pre><code>
+        import { Injectable } from '@angular/core';
+        import { HttpClient } from '@angular/common/http';
+        import { Observable } from 'rxjs';
+
+        @Injectable({
+          providedIn: 'root'
+        })
+        export class DataService {
+          private apiUrl = 'https://jsonplaceholder.typicode.com/posts/1';
+
+          constructor(private http: HttpClient) {}
+
+          async fetchData(): Promise&lt;any&gt; {
+            try {
+              const response = await this.http.get(this.apiUrl).toPromise();
+              return response;
+            } catch (error) {
+              console.error('Erro ao buscar dados:', error);
+              throw error;
+            }
+          }
+        }
+    </code></pre>
+
+    <p>- Retorna uma Promisse ou usa `async/await`.</p>
+    <p>Resposta:</p>
+    <pre><code>
+        import { Injectable } from '@angular/core';
+        import { HttpClient } from '@angular/common/http';
+
+        @Injectable({
+          providedIn: 'root'
+        })
+        export class UserService {
+          private apiUrl = 'https://jsonplaceholder.typicode.com/users/1';
+
+          constructor(private http: HttpClient) {}
+
+          async getUser(): Promise&lt;any&gt; {
+            try {
+              const user = await this.http.get(this.apiUrl).toPromise();
+              return user;
+            } catch (error) {
+              console.error('Erro ao buscar usuário:', error);
+              throw error;
+            }
+          }
+        }
+    </code></pre>
+
+
+    <!-- DASHBOARD AQUI -->
+
+    <h1>Parte 4 - Projeto Final(Desafio)</h1>
+
+    <h5>###Desenvolvimento praticop completo</h5>
+
+    <h3>Desenvolva um pequeno modulo que simule uma mine-dashbord de consulta usando apenas JavaScript puro.
+        Seu projeto deve conter: <br>
+        - Um Arquivo `index.html` simples com botões e área de exibição. <br>
+        -- Um arquivo `app.js` contendo: <br>
+        - Um app functions para lidar com botões e interaçoes. <br>
+        - Funções assícronas simulando chamadas externas.
+        - Tratamento de erros <br>
+        - Encadeiamento lógico onde uma ação depende de resultado anbterior. <br>
+        -- Um arquivo service.js contendo: <br>
+        Funcoes assícronas organizadas e comentadas. <br>
+        Simulação de API retornando dados diferentes. <br>
+    
+        A dashboard deve permitir: <br>
+        1 Carregar lista de intens fictiocios. <br>
+        2 Pesquisar um item pelo ID. <br>
+        3 Exibir logs de ececução (sucesso ou erro). <br>
+        4 Simular atraso de rede. <br>
+    </h3>
+
+    <h1>RESPOSTA AQUI ESTARA O MINE DASHBOARD</h1>
+
+    <div class="dashboard">
+        <h3>Dashboard de Consulta</h3>
+        
+        <div class="dashboard-section">
+            <h4>1. Carregar Dados</h4>
+            <button onclick="app.carregarDados()">Carregar Lista de Itens</button>
+        </div>
+
+        <div class="dashboard-section">
+            <h4>2. Pesquisar por ID</h4>
+            <input type="number" id="searchId" placeholder="Digite o ID (1-5)">
+            <button onclick="app.pesquisarPorId()">Pesquisar</button>
+        </div>
+
+        <div class="dashboard-section">
+            <h4>3. Área de Exibição</h4>
+            <div class="display-area" id="displayArea">
+                <p>Selecione uma ação acima para começar...</p>
+            </div>
+        </div>
+
+        <div class="dashboard-section">
+            <h4>4. Logs de Execução</h4>
+            <div class="display-area" id="logArea">
+                <p>Logs aparecerão aqui...</p>
+            </div>
+            <button onclick="app.limparLogs()">Limpar Logs</button>
+        </div>
+    </div>
+
+    <h5>Refleção Final</h5>
+    <p>responda:</p>
+    <h3>Como arrow fuction facilitam o desenvolvimento em projetos modernos?</h3>
+    <p>Resposta:</p>
+    <p>As arrow functions facilitam o desenvolvimento moderno porque oferecem uma sintaxe mais concisa e limpa, reduzindo linhas de código desnecessárias. Elas herdam automaticamente o contexto de `this`, evitando erros comuns em callbacks e event handlers. Isso é especialmente útil em frameworks como React e Vue, onde manipulação de eventos é frequente. Além disso, sua sintaxe intuitiva melhora a legibilidade do código, tornando projetos complexos mais fáceis de manter e debugar.</p>
+
+    <h3>Por que funçoes assícronas são essenciais para aplicação web atuais?</h3>
+    <p>Resposta: Funções assíncronas são essenciais porque permitem que aplicações web lidem com operações demoradas (chamadas de API, leitura de arquivos, queries no banco de dados) sem bloquear a interface do usuário. Elas mantêm a aplicação responsiva, permitindo que o usuário continue interagindo enquanto dados são carregados em background. A sintaxe async/await torna o código assíncrono mais legível e fácil de manter, similar a código síncrono tradicional. Em aplicações modernas com múltiplas requisições simultâneas, isso é fundamental para garantir boa performance e experiência do usuário.</p>
+
+    <h3>Como estas duas ferramentas se comportam no desenvolvimento de interfaces reativas?</h3>
+    <p>Resposta: Em interfaces reativas, arrow functions e funções assíncronas trabalham em perfeita harmonia. Arrow functions são usadas para definir handlers de eventos reativos (cliques, mudanças de input, etc), mantendo o contexto correto do componente. Funções assíncronas, por sua vez, buscam dados externamente sem congelar a interface. Essa combinação permite criar aplicações dinâmicas e responsivas: quando um evento ocorre (click em um botão), uma arrow function é disparada que chama uma função assíncrona para buscar dados da API, atualizando a interface em tempo real assim que os dados chegam. Isso é a base de frameworks modernos como React e Vue.</p>
+
+
+
+    <script src="service.js"></script>
+    <script src="app.js"></script>
+    </main>
+</body>
+</html>

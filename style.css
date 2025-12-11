@@ -1,0 +1,379 @@
+/* ============================================
+   ESTILO GERAL - Arrow Functions & Dashboard
+   ============================================ */
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    line-height: 1.6;
+    color: #333;
+    background: #000000;
+    background-attachment: fixed;
+    padding: 20px;
+}
+
+/* ============================================
+   CONTAINER PRINCIPAL
+   ============================================ */
+
+main {
+    max-width: 1000px;
+    margin: 0 auto;
+    background: white;
+    border-radius: 12px;
+    box-shadow: 0 20px 60px rgba(0, 0, 0, 0.3);
+    padding: 40px;
+    animation: slideIn 0.5s ease-out;
+}
+
+@keyframes slideIn {
+    from {
+        opacity: 0;
+        transform: translateY(20px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+/* ============================================
+   TÍTULOS
+   ============================================ */
+
+h1 {
+    color: #667eea;
+    font-size: 2.5em;
+    margin: 30px 0 20px;
+    padding-bottom: 15px;
+    border-bottom: 3px solid #667eea;
+    text-transform: uppercase;
+    letter-spacing: 2px;
+}
+
+h3 {
+    color: #555;
+    font-size: 1.3em;
+    margin: 20px 0 10px;
+    padding-left: 15px;
+    border-left: 4px solid #764ba2;
+}
+
+h4 {
+    color: #667eea;
+    font-size: 1.1em;
+    margin: 15px 0 10px;
+}
+
+h5 {
+    color: #999;
+    font-size: 0.95em;
+    margin: 15px 0 10px;
+    font-weight: 600;
+}
+
+/* ============================================
+   PARÁGRAFOS
+   ============================================ */
+
+p {
+    margin: 10px 0;
+    font-size: 1em;
+    color: #555;
+}
+
+p strong {
+    color: #667eea;
+    font-weight: 600;
+}
+
+/* ============================================
+   CÓDIGO INLINE
+   ============================================ */
+
+code {
+    background-color: #f5f5f5;
+    border: 1px solid #ddd;
+    border-radius: 6px;
+    padding: 10px 15px;
+    display: block;
+    margin: 10px 0;
+    font-family: 'Courier New', monospace;
+    color: #d63384;
+    overflow-x: auto;
+    font-size: 0.95em;
+    line-height: 1.4;
+}
+
+/* ============================================
+   CÓDIGO EM BLOCO
+   ============================================ */
+
+pre {
+    background: linear-gradient(135deg, #1e3c72 0%, #2a5298 100%);
+    color: #e8f4f8;
+    border-radius: 8px;
+    padding: 20px;
+    margin: 15px 0;
+    overflow-x: auto;
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.2);
+    border-left: 5px solid #667eea;
+}
+
+pre code {
+    background: none;
+    border: none;
+    padding: 0;
+    color: #e8f4f8;
+    font-size: 0.9em;
+}
+
+/* ============================================
+   DASHBOARD
+   ============================================ */
+
+.dashboard {
+    max-width: 900px;
+    margin: 30px auto;
+    padding: 30px;
+    border: 2px solid #667eea;
+    border-radius: 12px;
+    background: linear-gradient(135deg, #f5f7fa 0%, #c3cfe2 100%);
+    box-shadow: 0 8px 32px rgba(102, 126, 234, 0.2);
+}
+
+.dashboard h3 {
+    text-align: center;
+    color: #667eea;
+    font-size: 1.8em;
+    margin-bottom: 30px;
+    border: none;
+    padding: 0;
+}
+
+/* ============================================
+   SEÇÕES DA DASHBOARD
+   ============================================ */
+
+.dashboard-section {
+    background: white;
+    padding: 20px;
+    margin: 15px 0;
+    border-radius: 8px;
+    border-left: 4px solid #764ba2;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+    transition: transform 0.3s ease;
+}
+
+.dashboard-section:hover {
+    transform: translateX(5px);
+}
+
+.dashboard-section h4 {
+    color: #667eea;
+    margin-bottom: 15px;
+    font-size: 1.1em;
+    display: flex;
+    align-items: center;
+}
+
+/* ============================================
+   BOTÕES
+   ============================================ */
+
+button {
+    padding: 12px 25px;
+    margin: 8px 5px;
+    background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+    color: white;
+    border: none;
+    border-radius: 6px;
+    cursor: pointer;
+    font-size: 1em;
+    font-weight: 600;
+    transition: all 0.3s ease;
+    box-shadow: 0 4px 15px rgba(102, 126, 234, 0.3);
+    text-transform: uppercase;
+    letter-spacing: 1px;
+}
+
+button:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 6px 20px rgba(102, 126, 234, 0.5);
+}
+
+button:active {
+    transform: translateY(0);
+}
+
+/* ============================================
+   INPUTS
+   ============================================ */
+
+input {
+    padding: 12px;
+    margin: 8px 5px;
+    border: 2px solid #ddd;
+    border-radius: 6px;
+    font-size: 1em;
+    transition: all 0.3s ease;
+    font-family: 'Segoe UI', sans-serif;
+}
+
+input:focus {
+    outline: none;
+    border-color: #667eea;
+    box-shadow: 0 0 0 3px rgba(102, 126, 234, 0.1);
+}
+
+input::placeholder {
+    color: #999;
+}
+
+/* ============================================
+   ÁREAS DE EXIBIÇÃO
+   ============================================ */
+
+.display-area {
+    background-color: #f9f9f9;
+    border: 2px solid #ddd;
+    border-radius: 8px;
+    padding: 20px;
+    margin: 15px 0;
+    min-height: 120px;
+    max-height: 400px;
+    overflow-y: auto;
+    box-shadow: inset 0 2px 5px rgba(0, 0, 0, 0.05);
+    font-size: 0.95em;
+}
+
+.display-area::-webkit-scrollbar {
+    width: 8px;
+}
+
+.display-area::-webkit-scrollbar-track {
+    background: #f1f1f1;
+    border-radius: 4px;
+}
+
+.display-area::-webkit-scrollbar-thumb {
+    background: #667eea;
+    border-radius: 4px;
+}
+
+.display-area::-webkit-scrollbar-thumb:hover {
+    background: #764ba2;
+}
+
+/* ============================================
+   ITEMS DE LOG
+   ============================================ */
+
+.log-item {
+    padding: 12px;
+    margin: 8px 0;
+    border-left: 4px solid #17a2b8;
+    padding-left: 15px;
+    border-radius: 4px;
+    background-color: #f0f7fa;
+    font-family: 'Courier New', monospace;
+    font-size: 0.9em;
+    transition: all 0.3s ease;
+}
+
+.log-item:hover {
+    transform: translateX(5px);
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+}
+
+.log-item.success {
+    border-left-color: #28a745;
+    background-color: #d4edda;
+    color: #155724;
+}
+
+.log-item.error {
+    border-left-color: #dc3545;
+    background-color: #f8d7da;
+    color: #721c24;
+}
+
+.log-item.info {
+    border-left-color: #17a2b8;
+    background-color: #d1ecf1;
+    color: #0c5460;
+}
+
+/* ============================================
+   TABELAS (para dados)
+   ============================================ */
+
+table {
+    width: 100% !important;
+    border-collapse: collapse;
+    margin: 15px 0;
+    background: white;
+    border-radius: 8px;
+    overflow: hidden;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+}
+
+table tr {
+    border-bottom: 1px solid #ddd;
+}
+
+table th {
+    background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+    color: white;
+    padding: 15px;
+    text-align: left;
+    font-weight: 600;
+}
+
+table td {
+    padding: 12px 15px;
+    color: #555;
+}
+
+table tbody tr:hover {
+    background-color: #f5f5f5;
+    transition: background-color 0.3s ease;
+}
+
+/* ============================================
+   RESPONSIVIDADE
+   ============================================ */
+
+@media (max-width: 768px) {
+    body {
+        padding: 10px;
+    }
+
+    main {
+        padding: 20px;
+    }
+
+    h1 {
+        font-size: 1.8em;
+    }
+
+    .dashboard {
+        padding: 15px;
+    }
+
+    button {
+        width: 100%;
+        margin: 8px 0;
+    }
+
+    input {
+        width: 100%;
+        margin: 8px 0;
+    }
+}
+
